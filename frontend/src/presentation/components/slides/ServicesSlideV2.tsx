@@ -82,9 +82,7 @@ function parseOrderNum(item: ProgramacionServicioItem): number {
 
 function formatOrderBadge(item: ProgramacionServicioItem): string {
   if (item.numero_orden && item.numero_orden.trim().length > 0) {
-    return item.numero_orden.trim().startsWith('#')
-      ? item.numero_orden.trim()
-      : `#${item.numero_orden.trim()}`;
+    return item.numero_orden.trim();
   }
   return `#${String(item.n).padStart(4, '0')}`;
 }
@@ -365,9 +363,9 @@ export function ServicesSlideV2({
         {pageItems.length > 0 ? (
           <table className="w-full min-w-[660px] table-fixed border-collapse text-left">
             <colgroup>
-              <col className="w-[8%]" />
-              <col className="w-[21%]" />
-              <col className="w-[22%]" />
+              <col className="w-[13%]" />
+              <col className="w-[18%]" />
+              <col className="w-[20%]" />
               <col className="w-[14%]" />
               <col className="w-[10%]" />
               <col className="w-[11%]" />
@@ -397,7 +395,10 @@ export function ServicesSlideV2({
                     key={`${item.numero_orden ?? item.n}-${item.cliente}-${item.fecha}`}
                     className="h-[clamp(1.85rem,4.6vh,3.4rem)] border-t border-slate-100 leading-tight even:bg-blue-50/60 text-[clamp(0.75rem,1.2vw,1.45rem)]"
                   >
-                    <td className="whitespace-nowrap px-3 py-1 font-bold tabular-nums text-slate-900 xl:px-4 xl:py-1.5">
+                    <td
+                      title={formatOrderBadge(item)}
+                      className="truncate whitespace-nowrap px-3 py-1 font-bold tabular-nums text-slate-900 xl:px-4 xl:py-1.5"
+                    >
                       {formatOrderBadge(item)}
                     </td>
                     <td className="px-2 py-1 xl:py-1.5">

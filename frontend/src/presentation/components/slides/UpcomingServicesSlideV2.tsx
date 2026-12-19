@@ -218,9 +218,9 @@ export function UpcomingServicesSlideV2({ data }: { data: VistaProgramacionRespo
         {totalAgenda > 0 ? (
           <table className="w-full min-w-[700px] table-fixed border-collapse text-left">
             <colgroup>
-              <col className="w-[8%]" />
+              <col className="w-[13%]" />
+              <col className="w-[18%]" />
               <col className="w-[21%]" />
-              <col className="w-[23%]" />
               <col className="w-[14%]" />
               <col className="w-[11%]" />
               <col className="w-[10%]" />
@@ -275,7 +275,10 @@ export function UpcomingServicesSlideV2({ data }: { data: VistaProgramacionRespo
                         key={`${item.n}-${item.cliente}-${item.fecha}`}
                         className="border-t border-slate-200/70 text-[clamp(0.8rem,1.35vw,1.65rem)] leading-tight even:bg-slate-50/50"
                       >
-                        <td className="whitespace-nowrap px-3 py-2 font-extrabold tabular-nums text-slate-900 xl:py-2.5">
+                        <td
+                          title={orderCode}
+                          className="truncate whitespace-nowrap px-3 py-2 font-extrabold tabular-nums text-slate-900 xl:py-2.5"
+                        >
                           {orderCode}
                         </td>
                         <td className="px-2 py-2 xl:py-2.5">
@@ -393,7 +396,10 @@ export function UpcomingServicesSlideV2({ data }: { data: VistaProgramacionRespo
                         key={`unsched-${item.n}-${item.cliente}`}
                         className="border-t border-slate-200/70 text-[clamp(0.8rem,1.35vw,1.65rem)] leading-tight even:bg-slate-50/50"
                       >
-                        <td className="whitespace-nowrap px-3 py-2 font-extrabold tabular-nums text-slate-900 xl:py-2.5">
+                        <td
+                          title={orderCode}
+                          className="truncate whitespace-nowrap px-3 py-2 font-extrabold tabular-nums text-slate-900 xl:py-2.5"
+                        >
                           {orderCode}
                         </td>
                         <td className="px-2 py-2 xl:py-2.5">
